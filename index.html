@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <title>MINDORA • Wake Page</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#15243a 0%,#0a111d 42%,#05070c 100%);color:#f4f7fb}
+    .stars,.stars:before,.stars:after{position:absolute;inset:0;content:"";pointer-events:none;background-image:radial-gradient(1px 1px at 12% 20%,#ffffff9c 99%,transparent),radial-gradient(1px 1px at 78% 16%,#9bd8ff99 99%,transparent),radial-gradient(1px 1px at 62% 72%,#ffffff80 99%,transparent),radial-gradient(1px 1px at 28% 82%,#9bd8ff80 99%,transparent),radial-gradient(1px 1px at 90% 62%,#ffffff80 99%,transparent);background-size:310px 260px;animation:twinkle 5s ease-in-out infinite alternate}
+    .stars:before{transform:translate(40px,25px) scale(1.2);opacity:.45;animation-duration:8s}
+    .stars:after{transform:translate(-25px,45px) scale(.8);opacity:.3;animation-duration:11s}
+    .wrap{position:relative;width:min(92vw,480px);padding:42px 28px 34px;text-align:center;border:1px solid #ffffff16;border-radius:28px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 24px 90px #0008,inset 0 1px #ffffff12;backdrop-filter:blur(16px);animation:appear .9s cubic-bezier(.2,.8,.2,1) both}
+    .orb-area{height:170px;display:grid;place-items:center;position:relative;margin-bottom:16px}
+    .ring{position:absolute;width:150px;height:150px;border:1px solid #70e7c44d;border-radius:50%;animation:ring 3.2s ease-out infinite}
+    .ring.r2{animation-delay:1.6s}
+    .orb{width:104px;height:104px;border-radius:50%;position:relative;background:radial-gradient(circle at 34% 27%,#e0fff7 0,#73f0cf 10%,#22b88e 32%,#08765f 62%,#063d3b 100%);box-shadow:0 0 22px #45e7bd9c,0 0 65px #24c99b66,inset -12px -15px 25px #002d2b88,inset 8px 8px 18px #ffffff66;animation:float 3s ease-in-out infinite}
+    .orb:before{content:"";position:absolute;inset:12px 19px 49px 17px;border-radius:50%;background:#ffffff80;filter:blur(9px);transform:rotate(-25deg)}
+    .orb:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #d5fff080}
+    .brand{font-size:clamp(31px,8vw,42px);font-weight:800;letter-spacing:.16em;margin:4px 0 8px;background:linear-gradient(90deg,#f7fffd,#8af0d2,#c4fff0);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .tag{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#7ee6c7;font-weight:700}
+    .message{margin:25px 0 8px;font-size:17px;font-weight:650}
+    .sub{margin:0 auto;max-width:330px;color:#aab8c9;font-size:13px;line-height:1.7}
+    .dots{display:flex;justify-content:center;gap:7px;margin:25px 0 20px}
+    .dots span{width:6px;height:6px;border-radius:50%;background:#6ce4c1;animation:pulse 1.1s ease-in-out infinite}
+    .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+    .note{border-top:1px solid #ffffff12;padding-top:18px;margin-top:22px;color:#8090a4;font-size:11px;letter-spacing:.04em}
+    @keyframes ring{0%{transform:scale(.72);opacity:.8}100%{transform:scale(1.55);opacity:0}}
+    @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.035)}}
+    @keyframes pulse{0%,80%,100%{opacity:.3;transform:scale(.7)}40%{opacity:1;transform:scale(1.15)}}
+    @keyframes twinkle{from{opacity:.45}to{opacity:1}}
+    @keyframes appear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <main class="wrap">
+    <div class="orb-area" aria-hidden="true">
+      <div class="ring"></div><div class="ring r2"></div><div class="orb"></div>
+    </div>
+    <div class="tag">Your WhatsApp assistant</div>
+    <h1 class="brand">MINDORA</h1>
+    <p class="message">MINDORA is waking up</p>
+    <p class="sub">Your visit has reached the Render service. If it was asleep, Render is starting it now.</p>
+    <div class="dots" aria-label="Loading"><span></span><span></span><span></span></div>
+    <p class="sub">Give the WhatsApp connection a little time to reconnect, then open WhatsApp and use your usual commands.</p>
+    <div class="note">MINDORA · Developed by Derisdecloner_x4</div>
+  </main>
+</body>
+</html>
