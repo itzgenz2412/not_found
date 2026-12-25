@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101510">
+  <title>MINDORA Wake-Up</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#101510;color:#eef5ee;font:16px system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:20px}
+    main{width:min(100%,460px);background:#19221b;border:1px solid #304235;border-radius:22px;padding:26px;box-shadow:0 18px 60px #0007}
+    .logo{width:54px;height:54px;border-radius:16px;background:#24452d;display:grid;place-items:center;font-size:27px;margin-bottom:16px}
+    h1{font-size:26px;margin:0 0 7px}p{color:#b8c8bb;line-height:1.55}.field{display:block;margin:20px 0 8px;color:#dce9de;font-size:14px}
+    input{width:100%;padding:14px;border:1px solid #405744;border-radius:12px;background:#0f1711;color:white;font-size:15px;outline:none}
+    button{width:100%;padding:15px;border:0;border-radius:12px;background:#69d17b;color:#09200e;font-weight:800;font-size:16px;margin-top:14px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+    .status{margin-top:18px;padding:13px;border-radius:12px;background:#111a13;color:#c5d5c8;min-height:48px;font-size:14px;line-height:1.5}.small{font-size:12px;color:#91a494;margin-top:18px}
+  </style>
+</head>
+<body>
+<main>
+  <div class="logo">🤖</div>
+  <h1>MINDORA Wake-Up</h1>
+  <p>When Render has gone to sleep, tap below. This page will send requests to MINDORA until Render responds. Then open WhatsApp and use your bot.</p>
+  <label class="field" for="url">Your Render service URL</label>
+  <input id="url" type="url" placeholder="https://your-service.onrender.com" autocomplete="url">
+  <button id="wake">WAKE MINDORA</button>
+  <div class="status" id="status" role="status" aria-live="polite">Ready. Enter your Render URL once, then tap Wake MINDORA.</div>
+  <div class="small">Keep this page open while it is waking. The URL is saved only in this browser. No WhatsApp messages are sent by this page.</div>
+</main>
+<script>
+(() => {
+  const input=document.getElementById('url'), button=document.getElementById('wake'), status=document.getElementById('status');
+  input.value=localStorage.getItem('mindora-render-url')||'';
+  let running=false;
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  button.addEventListener('click',async()=>{
+    if(running)return;
+    let base=input.value.trim().replace(/\/+$/,'');
+    if(!/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(base)){
+      status.textContent='Please enter your full Render URL, beginning with https://';return;
+    }
+    localStorage.setItem('mindora-render-url',base);running=true;button.disabled=true;
+    const deadline=Date.now()+4*60*1000;let attempt=0, reached=false;
+    while(Date.now()<deadline&&!reached){
+      attempt++;status.textContent=`Sending wake-up request ${attempt}… If Render was asleep, its first response may take a little while.`;
+      try{
+        const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),25000);
+        await fetch(base+'/heartbeat?ts='+Date.now(),{method:'GET',mode:'no-cors',cache:'no-store',signal:controller.signal});
+        clearTimeout(timeout);reached=true;
+        status.textContent='A response was received from the Render address. Give MINDORA up to another minute to reconnect to WhatsApp, then check your bot.';
+      }catch(e){status.textContent='Render has not responded yet. Retrying automatically…';await sleep(8000);}
+    }
+    if(!reached)status.textContent='No response after 4 minutes. Check the Render URL and deployment logs, then try again.';
+    running=false;button.disabled=false;button.textContent=reached?'REQUEST AGAIN':'TRY AGAIN';
+  });
+})();
+</script>
+</body>
+</html>
